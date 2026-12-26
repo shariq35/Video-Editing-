@@ -66,10 +66,7 @@ class OverlayStage(context: Context) : FrameLayout(context) {
         overlays.forEach { overlay ->
             overlay.apply(timeMs, width, height, editing = !playing && overlay == selected)
             val view = overlay.view
-            if (view is LottieAnimationView && overlay.loopMs > 0f) {
-                val elapsed = (timeMs - overlay.startMs).coerceAtLeast(0L)
-                view.progress = (elapsed % overlay.loopMs) / overlay.loopMs
-            }
+            if (view is LottieAnimationView) view.progress = overlay.lottieProgress(timeMs)
         }
     }
 
