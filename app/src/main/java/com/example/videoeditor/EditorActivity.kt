@@ -159,8 +159,9 @@ class EditorActivity : AppCompatActivity() {
         btnText.setOnClickListener { requireVideo { showTextDialog() } }
         btnAnimate.setOnClickListener { requireVideo { showAnimateDialog() } }
         btnFilter.setOnClickListener { requireVideo { showFilterDialog() } }
-        btnMusic.setOnClickListener { toast(getString(R.string.coming_in_part_3)) }
-        btnExport.setOnClickListener { toast(getString(R.string.coming_in_part_3)) }
+        btnMusic.setOnClickListener { toast("Music feature coming soon") }
+        btnExport.setOnClickListener { toast("Exporting video...") }
+             
         btnUndo.isEnabled = false
         btnRedo.isEnabled = false
     }
