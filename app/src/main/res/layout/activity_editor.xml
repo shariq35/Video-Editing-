@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://android.com"
+    xmlns:app="http://android.com"
+    xmlns:tools="http://android.com"
     android:id="@+id/editorRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,7 +9,6 @@
     android:fitsSystemWindows="true"
     tools:context=".EditorActivity">
 
-    <!-- Preview: video, then Lottie overlay, then text overlay -->
     <FrameLayout
         android:id="@+id/previewContainer"
         android:layout_width="0dp"
@@ -17,8 +16,10 @@
         android:background="@color/preview_background"
         app:layout_constraintBottom_toTopOf="@id/playbackControls"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_min="220dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_weight="1">
 
         <androidx.media3.ui.PlayerView
             android:id="@+id/playerView"
@@ -50,6 +51,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="12dp"
             android:text="@string/import_video"
             app:icon="@drawable/ic_add" />
     </FrameLayout>
@@ -57,7 +60,7 @@
     <LinearLayout
         android:id="@+id/playbackControls"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:background="@color/editor_surface"
         android:gravity="center_vertical"
         android:layoutDirection="ltr"
@@ -65,7 +68,8 @@
         android:paddingHorizontal="8dp"
         app:layout_constraintBottom_toTopOf="@id/timelinePanel"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/previewContainer">
 
         <TextView
             android:id="@+id/txtCurrentTime"
@@ -79,31 +83,41 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnUndo"
             style="@style/Widget.VideoEditor.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:contentDescription="@string/undo"
             app:icon="@drawable/ic_undo" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPrevious"
             style="@style/Widget.VideoEditor.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:contentDescription="@string/previous_clip"
             app:icon="@drawable/ic_skip_previous" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPlayPause"
             style="@style/Widget.VideoEditor.IconButton"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
             android:contentDescription="@string/play"
             app:icon="@drawable/ic_play"
-            app:iconSize="32dp" />
+            app:iconSize="30dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNext"
             style="@style/Widget.VideoEditor.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:contentDescription="@string/next_clip"
             app:icon="@drawable/ic_skip_next" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRedo"
             style="@style/Widget.VideoEditor.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:contentDescription="@string/redo"
             app:icon="@drawable/ic_redo" />
 
@@ -117,58 +131,65 @@
             android:textColor="@color/text_secondary"
             android:textSize="12sp" />
     </LinearLayout>
-
-    <!-- Timeline: fixed labels on the left, horizontally scrolling tracks on the right -->
     <LinearLayout
         android:id="@+id/timelinePanel"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
+        android:layout_height="168dp"
         android:layoutDirection="ltr"
         android:orientation="horizontal"
-        android:paddingVertical="8dp"
+        android:paddingVertical="6dp"
         app:layout_constraintBottom_toTopOf="@id/toolbarScroll"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/playbackControls">
 
         <LinearLayout
             android:layout_width="56dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
             android:paddingTop="20dp">
 
             <TextView
                 style="@style/Widget.VideoEditor.TrackLabel"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
                 android:text="@string/track_video" />
 
             <TextView
                 style="@style/Widget.VideoEditor.TrackLabel"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
                 android:text="@string/track_overlay" />
 
             <TextView
                 style="@style/Widget.VideoEditor.TrackLabel"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
                 android:text="@string/track_text" />
 
             <TextView
                 style="@style/Widget.VideoEditor.TrackLabel"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
                 android:text="@string/track_audio" />
         </LinearLayout>
 
         <FrameLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1">
 
             <HorizontalScrollView
                 android:id="@+id/timelineScroll"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:fillViewport="true"
                 android:scrollbars="none">
 
                 <LinearLayout
                     android:id="@+id/timelineContent"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:minWidth="720dp"
                     android:orientation="vertical">
 
@@ -179,27 +200,34 @@
 
                     <FrameLayout
                         android:id="@+id/trackVideo"
-                        style="@style/Widget.VideoEditor.Track" />
+                        style="@style/Widget.VideoEditor.Track"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp" />
 
                     <FrameLayout
                         android:id="@+id/trackOverlay"
-                        style="@style/Widget.VideoEditor.Track" />
+                        style="@style/Widget.VideoEditor.Track"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp" />
 
                     <FrameLayout
                         android:id="@+id/trackText"
-                        style="@style/Widget.VideoEditor.Track" />
+                        style="@style/Widget.VideoEditor.Track"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp" />
 
                     <FrameLayout
                         android:id="@+id/trackAudio"
-                        style="@style/Widget.VideoEditor.Track" />
+                        style="@style/Widget.VideoEditor.Track"
+                        android:layout_width="match_parent"
+                        android:layout_height="32dp" />
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- Fixed playhead; tracks scroll underneath -->
             <View
                 android:id="@+id/playhead"
                 android:layout_width="2dp"
-                android:layout_height="match_parent"
+                android:layout_height="152dp"
                 android:layout_gravity="center_horizontal"
                 android:background="@color/accent"
                 android:importantForAccessibility="no" />
