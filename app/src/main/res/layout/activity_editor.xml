@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://android.com"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://android.com"
     xmlns:tools="http://android.com"
     android:id="@+id/editorRoot"
@@ -8,7 +8,7 @@
     android:background="@color/editor_background"
     android:fitsSystemWindows="true"
     tools:context=".EditorActivity">
-
+    
     <FrameLayout
         android:id="@+id/previewContainer"
         android:layout_width="0dp"
